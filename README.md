@@ -7,10 +7,10 @@ It provides tools for inspecting tree structure, generating rules, manually adju
 
 ## Features
 
- - Train Decision tree models using the scikit-learn backend
+ - Train decision tree models using the scikit-learn backend
  - Support classification and regression
- - Visualize Decision Trees
- - Generate Decision Rules
+ - Visualize decision trees
+ - Generate decision rules
  - Inspect node-level data
  - Manually prune nodes
  - Suggest candidate splits at a pruned node (one-level search over selected variables with configurable split parameters)
@@ -22,6 +22,12 @@ It provides tools for inspecting tree structure, generating rules, manually adju
 
 ## Installation
 
+### Install from PyPI
+
+```bash
+pip install jigyasa_tree
+```
+
 ### Install from Source
 
 Clone the repository and install the package locally:
@@ -31,7 +37,6 @@ git clone https://github.com/jigyasa-analytics/jigyasa_tree.git
 cd jigyasa_tree
 pip install .
 ```
-
 ---
 
 ## Full Workflow Example - Classification
@@ -65,21 +70,22 @@ y_val=val_data["target"]
 tree_params={'criterion': 'entropy', 'min_samples_leaf':0.10, 'random_state':42, 'max_depth': 3}
 target="target"
 
-#Create the Classifier
+#Create the classifier
 tree=JigyasaTreeClassifier(target_name=target,**tree_params)
 
 #Fit the tree
 tree.fit(train_data, val_data, X_train, y_train, X_val, y_val)
 
-#Generate plot
-plot_result=tree.plot()
+#Generate plot with a custom figure size and font size
+fig, ax=plt.subplots(figsize=(15,12))
+plot_result=tree.plot(ax=ax, fontsize=6)
 fig=plot_result['figure']
 plt.show()
 
 #Prune a node
 tree.prune(node_id=2)
 
-#select candidate variables for split suggestion
+#Select candidate variables for split suggestion
 var_list= X_train.columns[0:2].to_list()
 print(f"Variable List:{var_list}")
 
@@ -95,8 +101,8 @@ tree.save("tree_model.pkl")
 
 loaded_tree=JigyasaTreeClassifier.load("tree_model.pkl")
 
-#Generate plot for the loaded (manually edited) tree
-plot_result=loaded_tree.plot()
+#Generate plot for the loaded (manually edited) tree with a custom font size
+plot_result=loaded_tree.plot(fontsize=8)
 fig=plot_result['figure']
 plt.show()
 ```
@@ -138,15 +144,16 @@ tree=JigyasaTreeRegressor(target_name=target,**tree_params)
 #Fit the tree
 tree.fit(train_data, val_data, X_train, y_train, X_val, y_val)
 
-#Generate plot
-plot_result=tree.plot()
+#Generate plot with a custom figure size and font size
+fig, ax=plt.subplots(figsize=(18,16))
+plot_result=tree.plot(ax=ax, fontsize=8)
 fig=plot_result['figure']
 plt.show()
 
 #Prune a node
 tree.prune(node_id=1)
 
-#select candidate variables for split suggestion
+#Select candidate variables for split suggestion
 var_list= X_train.columns[0:2].to_list()
 print(f"Variable List:{var_list}")
 
@@ -162,8 +169,9 @@ tree.save("tree_model.pkl")
 
 loaded_tree=JigyasaTreeRegressor.load("tree_model.pkl")
 
-#Generate plot for the loaded (manually edited) tree
-plot_result=loaded_tree.plot()
+#Generate plot for the loaded (manually edited) tree with a custom figure size and font size
+fig, ax=plt.subplots(figsize=(18,16))
+plot_result=loaded_tree.plot(ax=ax, fontsize=8)
 fig=plot_result['figure']
 plt.show()
 
@@ -245,11 +253,11 @@ fig = plot_result['figure']
 fig.savefig("plot_default.png")
 plt.show() 
 ```
-Example: Plot with a custom figure size and title
+Example: Plot with a custom figure size, font size and title
 
 ```python
 fig, ax=plt.subplots(figsize=(18,16))
-plot_result=tree.plot(ax=ax, title="Title")
+plot_result=tree.plot(ax=ax,fontsize=8,title="Title")
 fig=plot_result['figure']
 fig.savefig("plot_custom.png")
 plt.show() 
@@ -329,7 +337,7 @@ Returns:
 
 ---
 
-### Get tree rules and add tree node variables to new dataset
+### Get tree rules and add tree node variables to a new dataset
 
 ```python
 node_data, rules = tree.get_tree_rules_and_add_node_variables(data)
@@ -410,7 +418,7 @@ This package requires the following dependencies:
  - Manual replacement subtrees have a fixed depth of 1 and require reusable original child-node IDs
 
 ### 2. Tree Growth Constraint
- - After pruning, tree can regrow only up to the depth of the original tree
+ - After pruning, the tree can regrow only up to the depth of the original tree
 
 ### 3. Data Requirements
  - No missing or infinite values allowed
@@ -425,7 +433,7 @@ This package requires the following dependencies:
 
 ## License
 
-This project is licensed under Apache License, Version 2.0
+This project is licensed under the Apache License, Version 2.0.
 
-See LICENSE file for details.
+See the LICENSE and NOTICE files for details.
 
